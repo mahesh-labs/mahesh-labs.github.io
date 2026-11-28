@@ -4,90 +4,467 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="TgjD2SUhOw4HSG8XqgbAiA29L2ro4O9UVj1J_SgRaEg" />
-  <meta name="theme-color" content="#7c3aed" />
-  <title>Mahesh Labs — OpenLingo</title>
-  <meta name="description" content="Home of OpenLingo — a free, open-source, offline-first language learning app for Web, Android, Windows, and Linux." />
-  <link rel="icon" type="image/svg+xml" href="https://mahesh-labs.github.io/openlingo/assets/icons/openlingo-icon.svg" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Mahesh Labs — Open-Source Apps &amp; Projects</title>
+  <meta name="description" content="Personal portfolio and open-source software lab by Mahesh — cross-platform apps, developer tools, and creative software." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mahesh Labs — Open-Source Apps &amp; Projects" />
+  <meta property="og:description" content="Cross-platform apps, developer tools, and open-source experiments by Mahesh." />
+  <meta property="og:url" content="https://mahesh-labs.github.io/" />
   <style>
+    :root {
+      --bg: #0b0d17;
+      --surface: #131728;
+      --surface-hover: #1a2038;
+      --border: #252c4a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.16);
+      --accent-text: #c4b5fd;
+      --pill-bg: #1e2440;
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #6d28d9;
+      --accent-soft: rgba(109, 40, 217, 0.1);
+      --accent-text: #6d28d9;
+      --pill-bg: #f1f5f9;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    a { color: inherit; }
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #ffffff;
       display: grid;
       place-items: center;
-      padding: 24px;
-      background: #121024;
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 900;
+      font-size: 16px;
     }
-    .card {
-      width: 100%;
-      max-width: 480px;
-      background: #1b1736;
-      border: 3px solid #3d3573;
-      border-radius: 28px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 10px 0 #0a0817;
-    }
-    .logo {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      margin: 0 auto 16px;
-      display: block;
-    }
-    h1 { margin: 0; font-size: 30px; font-weight: 800; }
-    p { margin: 10px 0 0; font-size: 15px; color: #a5b4fc; line-height: 1.55; }
-    .actions {
-      margin-top: 24px;
-      display: grid;
-      gap: 10px;
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 18px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 800;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
       text-decoration: none;
-      color: #ffffff;
-      background: #27224d;
-      border: 2px solid #3d3573;
-      box-shadow: 0 4px 0 #0a0817;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
     }
     .btn-primary {
-      background: #7c3aed;
-      border-color: #9d6eff;
-      box-shadow: 0 4px 0 #5b21b6;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
     }
-    .btn:hover { filter: brightness(1.08); }
-    .links {
-      margin-top: 20px;
+    .btn-primary:hover {
+      background: var(--accent);
+      filter: brightness(1.08);
+    }
+    .hero {
+      padding: 12px 0 36px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
       font-size: 12px;
-      color: #94a3b8;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
-    .links a { color: #c4b5fd; text-decoration: underline; }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+    .hero p {
+      margin: 14px 0 0;
+      max-width: 640px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .hero-cta {
+      margin-top: 22px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 0 16px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .tag.accent {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .card-actions .btn {
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    footer {
+      margin-top: 20px;
+      padding-top: 22px;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent-text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <img class="logo" src="https://mahesh-labs.github.io/openlingo/assets/icons/openlingo-icon.svg" alt="OpenLingo" />
-    <h1>OpenLingo</h1>
-    <p>Free, open-source, offline-first language learning across 13 languages &amp; 156 courses for Web, Android, Windows, and Linux.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="https://mahesh-labs.github.io/openlingo/">Launch OpenLingo Web App →</a>
-      <a class="btn" href="https://github.com/mahesh-labs/openlingo/releases/latest">Download Android, Windows &amp; Linux Builds</a>
-    </div>
-    <div class="links">
-      <a href="https://mahesh-labs.github.io/openlingo/privacy.html">Privacy Policy</a>
-      &nbsp;·&nbsp;
-      <a href="https://github.com/mahesh-labs/openlingo">GitHub</a>
-      &nbsp;·&nbsp;
-      <a href="https://discord.gg/pYMKxY4jE">Discord</a>
-    </div>
-  </main>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="https://mahesh-labs.github.io/">
+        <span class="brand-badge">M</span>
+        <span>Mahesh Labs</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="btn" href="https://github.com/mahesh-labs" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn" href="https://discord.gg/pYMKxY4jE" target="_blank" rel="noopener noreferrer">Discord</a>
+        <button id="theme-toggle" class="btn" type="button" aria-label="Toggle light or dark theme">Light</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-eyebrow">Open-Source Software Lab</div>
+      <h1>Building lightweight, privacy-first apps &amp; developer tools.</h1>
+      <p>
+        Hi, I'm <strong>Mahesh</strong>. I build free, open-source, offline-first software across Web, Android, Windows, and Linux — focused on fast native experiences without unnecessary bloat.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#featured">Explore Projects</a>
+        <a class="btn" href="https://github.com/mahesh-labs" target="_blank" rel="noopener noreferrer">View GitHub Profile →</a>
+      </div>
+    </section>
+
+    <section id="featured">
+      <div class="section-head">
+        <h2>Featured Projects</h2>
+        <span class="section-sub">Pinned apps &amp; tools</span>
+      </div>
+      <div id="featured-grid" class="grid"></div>
+    </section>
+
+    <section id="repositories">
+      <div class="section-head">
+        <div>
+          <h2>Public Repositories</h2>
+          <div id="repo-status" class="section-sub">Loading latest public projects from GitHub...</div>
+        </div>
+        <div class="filter-row">
+          <button type="button" class="chip active" data-repo-filter="original">Original</button>
+          <button type="button" class="chip" data-repo-filter="all">Include Forks</button>
+        </div>
+      </div>
+      <div id="repos-grid" class="grid"></div>
+    </section>
+
+    <footer>
+      <span>© <span id="year"></span> Mahesh Labs · Hosted on GitHub Pages</span>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="https://mahesh-labs.github.io/openlingo/">OpenLingo</a>
+        <a href="https://mahesh-labs.github.io/openlingo/privacy.html">OpenLingo Privacy</a>
+        <a href="https://github.com/mahesh-labs" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const GITHUB_USER = 'mahesh-labs';
+
+    // Edit this array anytime to pin or customize your featured projects
+    const FEATURED_PROJECTS = [
+      {
+        name: 'OpenLingo',
+        badge: 'Flagship',
+        description:
+          'Free, open-source, offline-first language learning app across 13 languages & 156 courses with complete script handwriting boards, 3D flashcards, and zero-server Google Drive sync.',
+        tags: ['Web PWA', 'Android', 'Windows', 'Linux'],
+        liveUrl: 'https://mahesh-labs.github.io/openlingo/',
+        repoUrl: 'https://github.com/mahesh-labs/openlingo',
+        extraUrl: 'https://github.com/mahesh-labs/openlingo/releases/latest',
+        extraLabel: 'Downloads'
+      },
+      {
+        name: 'ArtCraft APK Builder',
+        badge: 'Tool',
+        description:
+          'Single-file Python tool that packages ArtCraft web apps (PhotoCraft, VectorCraft, FilmCraft, and more) into standalone offline Android APKs.',
+        tags: ['Python', 'Android', 'CLI'],
+        repoUrl: 'https://github.com/mahesh-labs/ArtCraft-APK-Builder'
+      },
+      {
+        name: 'ArtCraft Android Apps',
+        badge: 'Releases',
+        description:
+          'Prebuilt offline Android APK release hub for the ArtCraft creative app suite.',
+        tags: ['Android', 'Creative Suite'],
+        repoUrl: 'https://github.com/mahesh-labs/artcraft-android-apps'
+      }
+    ];
+
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+
+    // Light / Dark theme toggle
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'light' ? 'Dark' : 'Light';
+      try { localStorage.setItem('mlabs_theme', t); } catch {}
+    }
+    applyTheme((() => { try { return localStorage.getItem('mlabs_theme') || 'dark'; } catch { return 'dark'; } })());
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderFeatured() {
+      const grid = document.getElementById('featured-grid');
+      grid.innerHTML = FEATURED_PROJECTS.map((p) => `
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">${esc(p.name)}</h3>
+            ${p.badge ? `<span class="tag accent">${esc(p.badge)}</span>` : ''}
+          </div>
+          <p class="card-desc">${esc(p.description)}</p>
+          <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+          <div class="card-actions">
+            ${p.liveUrl ? `<a class="btn btn-primary" href="${esc(p.liveUrl)}">Launch App →</a>` : ''}
+            ${p.extraUrl ? `<a class="btn" href="${esc(p.extraUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.extraLabel || 'More')}</a>` : ''}
+            ${p.repoUrl ? `<a class="btn" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    let cachedRepos = [];
+    let repoFilter = 'original';
+
+    function renderRepos() {
+      const grid = document.getElementById('repos-grid');
+      const status = document.getElementById('repo-status');
+      const list = cachedRepos.filter((r) => {
+        if (r.name.toLowerCase() === `${GITHUB_USER}.github.io`.toLowerCase()) return false;
+        if (repoFilter === 'original' && r.fork) return false;
+        return true;
+      });
+      status.textContent = `${list.length} public repositor${list.length === 1 ? 'y' : 'ies'} synced live from GitHub`;
+      if (!list.length) {
+        grid.innerHTML = '<div class="card"><p class="card-desc">No repositories match this filter yet.</p></div>';
+        return;
+      }
+      grid.innerHTML = list.map((r) => `
+        <article class="card">
+          <div class="card-top">
+            <h3 class="card-title">${esc(r.name)}</h3>
+            ${r.stargazers_count > 0 ? `<span class="tag accent">★ ${r.stargazers_count}</span>` : (r.fork ? '<span class="tag">Fork</span>' : '')}
+          </div>
+          <p class="card-desc">${esc(r.description || 'Open-source repository by Mahesh Labs.')}</p>
+          <div class="tags">
+            ${r.language ? `<span class="tag">${esc(r.language)}</span>` : ''}
+          </div>
+          <div class="card-actions">
+            ${r.homepage ? `<a class="btn btn-primary" href="${esc(r.homepage)}" target="_blank" rel="noopener noreferrer">Website →</a>` : ''}
+            <a class="btn" href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">Source Code</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('[data-repo-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        repoFilter = btn.dataset.repoFilter;
+        document.querySelectorAll('[data-repo-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        renderRepos();
+      });
+    });
+
+    renderFeatured();
+
+    fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`, {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((repos) => {
+        cachedRepos = Array.isArray(repos) ? repos : [];
+        renderRepos();
+      })
+      .catch(() => {
+        document.getElementById('repo-status').textContent = 'Visit github.com/mahesh-labs to browse all repositories.';
+      });
+  </script>
 </body>
 </html>
