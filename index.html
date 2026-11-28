@@ -341,6 +341,7 @@
     const FEATURED_PROJECTS = [
       {
         name: 'Polygot',
+        icon: 'https://mahesh-labs.github.io/polygot/assets/icons/polygot-192.png',
         badge: 'Flagship',
         description:
           'Free, open-source, offline-first language learning app across 13 languages & 156 courses with complete script handwriting boards, 3D flashcards, and zero-server Google Drive sync.',
@@ -396,7 +397,10 @@
       grid.innerHTML = FEATURED_PROJECTS.map((p) => `
         <article class="card">
           <div class="card-top">
-            <h3 class="card-title">${esc(p.name)}</h3>
+            <h3 class="card-title" style="display:inline-flex;align-items:center;gap:9px;">
+              ${p.icon ? `<img src="${esc(p.icon)}" alt="${esc(p.name)}" width="24" height="24" style="border-radius:50%;display:block;flex-shrink:0;" />` : ''}
+              <span>${esc(p.name)}</span>
+            </h3>
             ${p.badge ? `<span class="tag accent">${esc(p.badge)}</span>` : ''}
           </div>
           <p class="card-desc">${esc(p.description)}</p>
