@@ -467,7 +467,7 @@
                             <div class="premium-tutor-reply-text">${esc(msg.reply)}</div>
 
                             ${
-                              msg.targetPhrase
+                              msg.targetPhrase && !msg.puzzle
                                 ? `
                                   <div class="premium-tutor-phrase">
                                     <div style="min-width:0;flex:1;">
