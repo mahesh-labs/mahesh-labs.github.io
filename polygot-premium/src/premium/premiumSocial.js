@@ -111,9 +111,13 @@
         if (anchor && anchor.nextSibling) navList.insertBefore(btn, anchor.nextSibling);
         else navList.appendChild(btn);
       }
-      btn.innerHTML = `<span style="font-size:16px;line-height:1;" aria-hidden="true">⚔️</span><span>Friends &amp; Duels</span>${
-        pendingCount > 0 ? `<span class="premium-social-count">${pendingCount}</span>` : ''
-      }`;
+      const countKey = String(pendingCount);
+      if (btn.dataset.renderedCount !== countKey) {
+        btn.dataset.renderedCount = countKey;
+        btn.innerHTML = `<span style="font-size:16px;line-height:1;" aria-hidden="true">⚔️</span><span>Friends &amp; Duels</span>${
+          pendingCount > 0 ? `<span class="premium-social-count">${pendingCount}</span>` : ''
+        }`;
+      }
     }
 
     // 2. Mobile topbar quick pill
@@ -133,7 +137,11 @@
           rightGroup.insertBefore(mBtn, rightGroup.firstChild);
         }
       }
-      mBtn.innerHTML = `⚔️${pendingCount > 0 ? `<span class="premium-social-dot"></span>` : ''}`;
+      const mCountKey = String(pendingCount > 0 ? 1 : 0);
+      if (mBtn.dataset.renderedCount !== mCountKey) {
+        mBtn.dataset.renderedCount = mCountKey;
+        mBtn.innerHTML = `⚔️${pendingCount > 0 ? `<span class="premium-social-dot"></span>` : ''}`;
+      }
     }
   }
 
