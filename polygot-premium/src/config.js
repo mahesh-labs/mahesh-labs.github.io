@@ -7,7 +7,7 @@
 export const APP_CONFIG = {
   appEdition: 'premium',
   appName: 'Polygot Premium',
-  appVersion: '0.2.3-beta',
+  appVersion: '0.2.4-beta',
   allowGuestMode: false,
   apiBaseUrl: 'https://polygot-api.mahesh-makes-it.workers.dev',
   publicWebUrl: 'https://mahesh-labs.github.io/polygot-premium/',
