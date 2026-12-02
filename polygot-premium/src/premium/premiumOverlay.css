@@ -1,0 +1,459 @@
+/* Polygot Premium — Signature Rich Yellow & Royal Gold Cosmetic Theme Override
+   Overrides Base Polygot's Royal Indigo variables cleanly with zero core CSS edits. */
+
+:root {
+  color-scheme: dark;
+  --bg: #12100b;
+  --surface: #1c1810;
+  --surface-elevated: #272115;
+  --border: #443922;
+  --card-lip: #0a0805;
+  --btn-lip: #120e07;
+  --scroll-track: #12100b;
+  --scroll-thumb: #4a3d22;
+  --scroll-thumb-hover: #f5b800;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23fde047' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --text: #fffdf5;
+  --text-muted: #c9be9e;
+  --accent: #f5b800;
+  --accent-strong: #d99b00;
+  --accent-lip: #9a6500;
+  --accent-border: #fde047;
+  --accent-text: #fde047;
+  --accent-soft: rgba(245, 184, 0, 0.2);
+  --accent-pulse-a: rgba(245, 184, 0, 0.72);
+  --accent-pulse-b: rgba(245, 184, 0, 0);
+  --on-accent: #1a1204;
+  --cal-lvl-1: rgba(234, 179, 8, 0.28);
+  --cal-lvl-2: rgba(234, 179, 8, 0.55);
+  --cal-lvl-3: #eab308;
+  --cal-lvl-4: #fde047;
+  --cal-lvl-4-glow: rgba(250, 204, 21, 0.5);
+  --grammar-bg: #241d10;
+  --grammar-border: #f5b800;
+  --grammar-text: #fef3c7;
+}
+
+:root.theme-light,
+body.theme-light {
+  color-scheme: light;
+  --bg: #fffdf2;
+  --surface: #ffffff;
+  --surface-elevated: #fef8dc;
+  --border: #ead584;
+  --card-lip: #dfc256;
+  --btn-lip: #d4b445;
+  --scroll-track: #fffdf2;
+  --scroll-thumb: #dfc256;
+  --scroll-thumb-hover: #eab308;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239a6100' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --text: #1c1607;
+  --text-muted: #6b5c34;
+  --accent: #eab308;
+  --accent-strong: #ca8a04;
+  --accent-lip: #925c04;
+  --accent-border: #facc15;
+  --accent-text: #9a6100;
+  --accent-soft: #fef3c7;
+  --accent-pulse-a: rgba(234, 179, 8, 0.62);
+  --accent-pulse-b: rgba(234, 179, 8, 0);
+  --on-accent: #1a1204;
+  --cal-lvl-1: rgba(234, 179, 8, 0.25);
+  --cal-lvl-2: rgba(234, 179, 8, 0.52);
+  --cal-lvl-3: #eab308;
+  --cal-lvl-4: #ca8a04;
+  --cal-lvl-4-glow: rgba(234, 179, 8, 0.45);
+  --grammar-bg: #fef9c3;
+  --grammar-border: #eab308;
+  --grammar-text: #451a03;
+}
+
+/* Polygot Premium — Signature Royal Gold Visual Decoration */
+
+body.polygot-premium-edition {
+  --premium-gold-grad: linear-gradient(135deg, #fde047 0%, #f59e0b 50%, #fbbf24 100%);
+  --premium-ring-glow: 0 0 0 2px rgba(250, 204, 21, 0.44), 0 0 18px rgba(245, 158, 11, 0.26);
+}
+
+/* Subtle royal-gold crown halo on brand app icons */
+body.polygot-premium-edition .sidebar .brand img,
+body.polygot-premium-edition .mobile-topbar img {
+  box-shadow: var(--premium-ring-glow);
+}
+
+/* Shimmering PREMIUM badge pill */
+.premium-crown-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--premium-gold-grad);
+  color: #1a1204;
+  font-family: var(--font-display, "Fredoka", sans-serif);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  line-height: 1.2;
+  vertical-align: middle;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-crown-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: premiumShimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes premiumShimmer {
+  0%, 70% { transform: translateX(-120%); }
+  100% { transform: translateX(140%); }
+}
+
+.premium-crown-badge.compact {
+  padding: 1px 5px;
+  font-size: 9px;
+}
+
+.premium-crown-badge.sidebar-pill {
+  padding: 2px 6px;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 1px 6px rgba(245, 158, 11, 0.32);
+}
+
+.sidebar .brand-subrow .brand-tag {
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+}
+
+/* Top royal-gold hairline ribbon on the main app shell */
+body.polygot-premium-edition::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--premium-gold-grad);
+  z-index: 999;
+  pointer-events: none;
+}
+
+/* Premium Edition Showcase Card inside Settings */
+.premium-edition-card {
+  margin-bottom: 16px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(245, 184, 0, 0.16) 0%, rgba(234, 179, 8, 0.06) 100%);
+  border: 2.5px solid rgba(245, 184, 0, 0.55);
+  box-shadow: 0 6px 0 rgba(180, 118, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.premium-edition-title {
+  font-family: var(--font-display, "Fredoka", sans-serif);
+  font-size: 16px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.premium-edition-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* Exclusive Polygot Premium Achievements Track Styling */
+.ach-filter-chip.is-premium-chip {
+  border-color: rgba(245, 184, 0, 0.55);
+  background: linear-gradient(135deg, rgba(245, 184, 0, 0.16) 0%, var(--surface-elevated) 100%);
+  color: var(--accent-text);
+}
+
+.ach-filter-chip.is-premium-chip.active {
+  background: var(--premium-gold-grad);
+  border-color: #fef08a;
+  color: #1a1204;
+}
+
+.ach-category-block.is-premium-block {
+  border-color: rgba(245, 184, 0, 0.65);
+  background: linear-gradient(135deg, rgba(245, 184, 0, 0.14) 0%, var(--surface-elevated) 55%, rgba(254, 240, 138, 0.06) 100%);
+  box-shadow: 0 6px 24px rgba(245, 184, 0, 0.12);
+}
+
+.ach-category-block.is-premium-block .ach-category-title {
+  color: #fde047;
+}
+
+:root[data-theme="light"] .ach-category-block.is-premium-block .ach-category-title {
+  color: #92400e;
+}
+
+/* Polygot Premium — AI "Explain This" Floating Button & Slide-Up Tutor Sheet */
+.premium-ai-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 86px;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 2px solid #fef08a;
+  background: var(--premium-gold-grad);
+  color: #1a1204;
+  font-family: var(--font-display, "Fredoka", sans-serif);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 5px 0 #9a6500, 0 8px 22px rgba(245, 184, 0, 0.36);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.premium-ai-fab.in-drill {
+  bottom: 22px;
+}
+
+.premium-ai-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #9a6500, 0 12px 26px rgba(245, 184, 0, 0.48);
+}
+
+.premium-ai-fab:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #9a6500;
+}
+
+.premium-ai-spark {
+  font-size: 15px;
+  line-height: 1;
+}
+
+@media (min-width: 901px) {
+  .premium-ai-fab {
+    bottom: 24px;
+    right: 26px;
+  }
+}
+
+.premium-ai-overlay {
+  z-index: 250 !important;
+  background: rgba(10, 8, 5, 0.82) !important;
+  animation: none !important;
+}
+
+.premium-ai-sheet {
+  max-width: 560px;
+  max-height: 82vh !important;
+  background: var(--surface) !important;
+  border-color: #f5b800 !important;
+  animation: none !important;
+}
+
+.premium-ai-sheet-header {
+  background: linear-gradient(135deg, rgba(245, 184, 0, 0.18) 0%, var(--surface-elevated) 100%) !important;
+}
+
+.premium-ai-title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--premium-gold-grad);
+  color: #1a1204;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.premium-ai-context-line {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.premium-ai-sheet-body {
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 11px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.premium-ai-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 14px;
+  border-radius: 14px;
+  background: var(--surface-elevated);
+  border: 2px solid var(--border);
+}
+
+.premium-ai-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: #f5b800;
+  animation: premiumAiSpin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes premiumAiSpin {
+  to { transform: rotate(360deg); }
+}
+
+.premium-ai-error {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(245, 184, 0, 0.1);
+  border: 2px solid rgba(245, 184, 0, 0.5);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.premium-ai-block {
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--surface-elevated);
+  border: 1.5px solid var(--border);
+}
+
+.premium-ai-block.is-summary {
+  border-color: rgba(245, 184, 0, 0.55);
+  background: linear-gradient(135deg, rgba(245, 184, 0, 0.14) 0%, var(--surface-elevated) 100%);
+}
+
+.premium-ai-block.is-trick {
+  border-style: dashed;
+  border-color: rgba(245, 184, 0, 0.55);
+}
+
+.premium-ai-block-label {
+  font-size: 10.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  margin-bottom: 5px;
+}
+
+.premium-ai-summary {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.premium-ai-text {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.premium-ai-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  gap: 8px;
+}
+
+.premium-ai-part {
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+}
+
+.premium-ai-part-main {
+  font-family: var(--font-display, "Fredoka", sans-serif);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.premium-ai-part-reading {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent-text);
+}
+
+.premium-ai-part-meaning {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.premium-ai-examples {
+  display: grid;
+  gap: 8px;
+}
+
+.premium-ai-example-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+}
+
+.premium-ai-example-target {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.premium-ai-example-reading {
+  font-size: 11.5px;
+  color: var(--accent-text);
+}
+
+.premium-ai-example-trans {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.premium-ai-speak-btn {
+  padding: 5px 9px !important;
+  min-height: 32px !important;
+  flex-shrink: 0;
+}
+
+.premium-ai-followup {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.premium-ai-followup .input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  font-size: 13px;
+}
