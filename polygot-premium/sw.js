@@ -9,6 +9,7 @@ const ASSETS = [
   './src/premium/premiumOverlay.js',
   './src/premium/premiumAiExplain.js',
   './src/premium/premiumAiTutor.js',
+  './src/premium/premiumSocial.js',
   './app.js',
   './assets/icons/polygot-icon.svg',
   './assets/icons/polygot-192.png',
