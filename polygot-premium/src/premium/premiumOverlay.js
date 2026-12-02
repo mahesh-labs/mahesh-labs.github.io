@@ -50,7 +50,7 @@ function decoratePremiumUi() {
           <span class="premium-crown-badge">★ PREMIUM</span>
         </div>
         <div class="premium-edition-sub">
-          Synced automatically with the Polygot core engine · Ready for exclusive Premium modules (AI Tutor &amp; more).
+          Synced automatically with the Polygot core engine · Includes ✦ AI Explain, Course-Scoped AI Tutor &amp; Exclusive Crowned Achievements.
         </div>
       </div>
       <span class="pill accent">Premium Active</span>

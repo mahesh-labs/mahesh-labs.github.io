@@ -8,6 +8,7 @@ const ASSETS = [
   './src/premium/premiumAchievements.js',
   './src/premium/premiumOverlay.js',
   './src/premium/premiumAiExplain.js',
+  './src/premium/premiumAiTutor.js',
   './app.js',
   './assets/icons/polygot-icon.svg',
   './assets/icons/polygot-192.png',

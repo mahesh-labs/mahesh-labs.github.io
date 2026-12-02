@@ -468,3 +468,485 @@ body.polygot-premium-edition::before {
   padding: 9px 12px;
   font-size: 13px;
 }
+
+/* ==========================================================================
+   Polygot Premium — Course-Scoped AI Tutor Chatbot
+   ========================================================================== */
+.premium-tutor-nav-btn {
+  border: 2px solid rgba(245, 184, 0, 0.45) !important;
+  background: linear-gradient(135deg, rgba(245, 184, 0, 0.16) 0%, rgba(234, 179, 8, 0.04) 100%) !important;
+  color: var(--accent-text) !important;
+}
+
+.premium-tutor-nav-btn:hover {
+  border-color: #fde047 !important;
+  background: linear-gradient(135deg, rgba(245, 184, 0, 0.28) 0%, rgba(234, 179, 8, 0.1) 100%) !important;
+}
+
+.premium-tutor-spark {
+  font-size: 17px;
+  line-height: 1;
+  color: #f5b800;
+}
+
+.premium-tutor-pill {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--premium-gold-grad);
+  color: #1a1204;
+}
+
+.premium-tutor-mobile-btn {
+  color: var(--accent-text) !important;
+}
+
+.premium-tutor-overlay {
+  z-index: 245 !important;
+  background: rgba(10, 8, 5, 0.84) !important;
+  animation: none !important;
+  padding: 14px !important;
+}
+
+.premium-tutor-modal {
+  width: 100% !important;
+  max-width: 680px !important;
+  height: min(86vh, 760px) !important;
+  max-height: 90vh !important;
+  background: var(--surface) !important;
+  border: 2.5px solid #f5b800 !important;
+  box-shadow: 0 10px 0 #8a5900, 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+  animation: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.premium-tutor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background: linear-gradient(135deg, rgba(245, 184, 0, 0.18) 0%, var(--surface-elevated) 100%);
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.premium-tutor-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.premium-tutor-step-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+
+.premium-tutor-step-name {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.premium-tutor-step-name strong {
+  color: var(--text);
+}
+
+.premium-tutor-step-meter {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--accent-text);
+}
+
+.premium-tutor-step-meter.is-ready {
+  background: var(--premium-gold-grad);
+  border-color: #fef08a;
+  color: #1a1204;
+}
+
+.premium-tutor-clear-btn {
+  padding: 5px 10px !important;
+  font-size: 11.5px !important;
+}
+
+.premium-tutor-modes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--surface-elevated);
+  border-bottom: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+
+.premium-tutor-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 8px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-display, "Fredoka", sans-serif);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+  white-space: nowrap;
+}
+
+.premium-tutor-mode-btn:hover:not(:disabled) {
+  border-color: #f5b800;
+  color: var(--text);
+}
+
+.premium-tutor-mode-btn.active {
+  background: var(--premium-gold-grad);
+  border-color: #fef08a;
+  color: #1a1204;
+  box-shadow: 0 3px 0 #9a6500;
+}
+
+.premium-tutor-messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg);
+}
+
+.premium-tutor-welcome {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface-elevated);
+  border: 1.5px solid rgba(245, 184, 0, 0.4);
+  text-align: center;
+}
+
+.premium-tutor-row {
+  display: flex;
+  width: 100%;
+}
+
+.premium-tutor-row.is-user {
+  justify-content: flex-end;
+}
+
+.premium-tutor-row.is-ai {
+  justify-content: flex-start;
+}
+
+.premium-tutor-bubble {
+  max-width: 88%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  display: grid;
+  gap: 9px;
+}
+
+.premium-tutor-bubble.is-user {
+  background: var(--premium-gold-grad);
+  color: #1a1204;
+  font-weight: 800;
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 3px 0 #9a6500;
+}
+
+.premium-tutor-bubble.is-ai {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-bottom-left-radius: 5px;
+}
+
+.premium-tutor-bubble.is-typing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.premium-tutor-feedback {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.premium-tutor-feedback.is-correct {
+  background: rgba(52, 211, 153, 0.16);
+  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  color: #34d399;
+}
+
+.premium-tutor-feedback.is-almost {
+  background: rgba(245, 184, 0, 0.18);
+  border: 1.5px solid rgba(245, 184, 0, 0.45);
+  color: var(--accent-text);
+}
+
+.premium-tutor-feedback.is-incorrect {
+  background: rgba(251, 113, 133, 0.14);
+  border: 1.5px solid rgba(251, 113, 133, 0.4);
+  color: #fb7185;
+}
+
+.premium-tutor-xp-chip {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--premium-gold-grad);
+  color: #1a1204;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+
+.premium-tutor-fb-note {
+  width: 100%;
+  font-weight: 600;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.premium-tutor-reply-text {
+  font-weight: 600;
+}
+
+.premium-tutor-phrase {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  border: 1.5px solid rgba(245, 184, 0, 0.45);
+}
+
+.premium-tutor-phrase-main {
+  font-family: var(--font-display, "Fredoka", sans-serif);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.premium-tutor-phrase-reading {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-text);
+}
+
+.premium-tutor-phrase-trans {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.premium-tutor-puzzle {
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: var(--surface-elevated);
+  border: 1.5px solid rgba(245, 184, 0, 0.5);
+  display: grid;
+  gap: 8px;
+}
+
+.premium-tutor-puzzle-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.premium-tutor-puzzle-tag {
+  font-size: 10.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-text);
+}
+
+.premium-tutor-hint-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.premium-tutor-hint-btn:hover {
+  border-color: #f5b800;
+  color: var(--accent-text);
+}
+
+.premium-tutor-puzzle-prompt {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.premium-tutor-hint-box {
+  font-size: 12px;
+  color: var(--accent-text);
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: rgba(245, 184, 0, 0.1);
+}
+
+.premium-tutor-options {
+  display: grid;
+  gap: 6px;
+}
+
+.premium-tutor-opt-btn {
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
+}
+
+.premium-tutor-opt-btn:hover:not(:disabled) {
+  border-color: #f5b800;
+  background: rgba(245, 184, 0, 0.14);
+  transform: translateY(-1px);
+}
+
+.premium-tutor-opt-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.premium-tutor-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.premium-tutor-quick-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(245, 184, 0, 0.45);
+  background: rgba(245, 184, 0, 0.1);
+  color: var(--accent-text);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.premium-tutor-quick-chip:hover:not(:disabled) {
+  background: var(--premium-gold-grad);
+  color: #1a1204;
+}
+
+.premium-tutor-step-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, rgba(245, 184, 0, 0.24) 0%, rgba(234, 179, 8, 0.1) 100%);
+  border-top: 2px solid #f5b800;
+  flex-shrink: 0;
+}
+
+.premium-tutor-step-cta strong {
+  display: block;
+  font-size: 13px;
+  color: var(--accent-text);
+}
+
+.premium-tutor-step-cta span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.premium-tutor-err {
+  padding: 7px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fb7185;
+  background: rgba(251, 113, 133, 0.12);
+  border-top: 1px solid rgba(251, 113, 133, 0.35);
+  flex-shrink: 0;
+}
+
+.premium-tutor-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  background: var(--surface-elevated);
+  border-top: 2px solid var(--border);
+  flex-shrink: 0;
+}
+
+.premium-tutor-composer .input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+
+.premium-tutor-mic-btn {
+  min-width: 40px !important;
+  padding: 8px 10px !important;
+  flex-shrink: 0;
+}
+
+.premium-tutor-mic-btn.is-listening {
+  background: #ef4444 !important;
+  border-color: #fca5a5 !important;
+  color: #ffffff !important;
+  animation: pulseGold 1.2s infinite;
+}
+
+@media (max-width: 640px) {
+  .premium-tutor-overlay {
+    padding: 8px !important;
+  }
+
+  .premium-tutor-modal {
+    height: 88vh !important;
+  }
+
+  .premium-tutor-modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px 10px;
+  }
+
+  .premium-tutor-bubble {
+    max-width: 95%;
+  }
+}
