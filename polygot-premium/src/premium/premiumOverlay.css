@@ -81,6 +81,17 @@ body.polygot-premium-edition .mobile-topbar img {
   box-shadow: var(--premium-ring-glow);
 }
 
+/* Royal Gold unit banner button styling (matching warm gold banner surface) */
+body.polygot-premium-edition .banner-btn {
+  border-color: rgba(26, 18, 4, 0.28);
+  background: rgba(26, 18, 4, 0.86);
+  color: #fef08a;
+}
+
+body.polygot-premium-edition .banner-btn:hover {
+  background: rgba(26, 18, 4, 0.96);
+}
+
 /* Shimmering PREMIUM badge pill */
 .premium-crown-badge {
   display: inline-flex;
